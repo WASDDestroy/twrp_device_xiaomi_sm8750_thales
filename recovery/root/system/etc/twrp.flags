@@ -6,6 +6,7 @@
 
 # Logical partitions
 /mi_ext                ext4    mi_ext                                                             flags=display="Mi_EXT"
+/mi_product            ext4    mi_product                                                         flags=display="Mi_Product"
 /system_ext            ext4    system_ext                                                         flags=display="System_EXT"
 /system_dlkm           ext4    system_dlkm                                                        flags=display="System_DLKM"
 /vendor_dlkm           ext4    vendor_dlkm                                                        flags=display="Vendor_DLKM"

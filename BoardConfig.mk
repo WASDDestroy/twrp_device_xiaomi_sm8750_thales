@@ -49,6 +49,7 @@ AB_OTA_PARTITIONS += \
     init_boot \
     vendor_boot \
     dtbo \
+    recovery \
     vbmeta \
     vbmeta_system \
     odm \
@@ -57,7 +58,9 @@ AB_OTA_PARTITIONS += \
     system_ext \
     system_dlkm \
     vendor \
-    vendor_dlkm
+    vendor_dlkm \
+    mi_ext \
+    mi_product
 
 # Verified Boot
 BOARD_AVB_ENABLE := true
