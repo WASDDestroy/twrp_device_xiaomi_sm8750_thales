@@ -28,7 +28,6 @@
 import /init.recovery.wifi.rc
 
 on init
-    start vendor.boot-qti
     setprop prepdecrypt.setpatch true
 
 on early-fs
@@ -38,6 +37,9 @@ on early-fs
 on fs
     wait /dev/block/platform/soc/${ro.boot.bootdevice}
     symlink /dev/block/platform/soc/${ro.boot.bootdevice} /dev/block/bootdevice
+    # BootControl init reads /misc; wait for the block node before starting it.
+    wait /dev/block/by-name/misc 10
+    start vendor.boot-qti
     write /proc/sys/kernel/firmware_config/force_sysfs_fallback 1
     chmod 0660 /dev/qseecom
     chown system drmrpc /dev/qseecom
