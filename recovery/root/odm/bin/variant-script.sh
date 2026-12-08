@@ -34,7 +34,8 @@ case "$variant" in
     resetprop ro.twrp.y_offset "111"
     resetprop ro.twrp.h_offset "-111"
     resetprop vendor.display.enable_spr "1"
-    set_vibrator_props "170" "35" "/sys/class/qcom-haptics" "ff"
+    resetprop ro.twrp.haptics.perform_effect "5"
+    set_vibrator_props "170" "35" "/sys/class/qcom-haptics" "led"
     ;;
 
 "haotian")
