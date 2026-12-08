@@ -1,12 +1,10 @@
 # SM8750 / sun Qualcomm Wi-Fi recovery support.
 
 on init
-    chown root wifi /tmp
-    chmod 0775 /tmp
-    mkdir /tmp/recovery 0777 root root
-    mkdir /tmp/recovery/sockets 0770 root wifi
-    chown root wifi /tmp/recovery/sockets
-    chmod 0770 /tmp/recovery/sockets
+    chmod 0777 /tmp
+    mkdir /tmp/recovery 0777
+    mkdir /tmp/recovery/sockets 0777
+    chmod 0777 /tmp/recovery/sockets
     mkdir /data/misc 0771 system system
     mkdir /data/misc/wifi 0771 wifi wifi
     mkdir /data/vendor 0771 system system
@@ -20,6 +18,12 @@ on early-boot
     write /proc/sys/kernel/firmware_config/force_sysfs_fallback 1
 
 on property:twrp.firmware.mounted=true
+    # GUI2's "Test Network" runs `toybox ping`, which needs an ICMP DGRAM
+    # socket. The default range "1 0" disables that for every gid.
+    write /proc/sys/net/ipv4/ping_group_range "0 2147483647"
+    chmod 0777 /tmp
+    mkdir /tmp/recovery 0777
+    mkdir /tmp/recovery/sockets 0777
     start wlan-up
 
 service wlan-up /system/bin/sh /system/bin/wifi-up.sh
@@ -33,11 +37,13 @@ service wlan-up /system/bin/sh /system/bin/wifi-up.sh
 on property:twrp.wifi.driver.ready=true
     start wpa_supplicant
 
+# No "capabilities" line on purpose: restricting the set to NET_ADMIN/NET_RAW
+# also drops CAP_SETUID/CAP_SETGID/CAP_DAC_OVERRIDE, so wpa_supplicant cannot
+# switch to uid wifi and its ctrl socket ends up root:root (EACCES for wpa_cli,
+# which always runs as uid wifi).
 service wpa_supplicant /system/bin/wpa_supplicant -Dnl80211 -iwlan0 -c/system/etc/wifi/wpa_supplicant.conf
     class main
     user root
-    group root wifi inet net_admin
-    capabilities NET_ADMIN NET_RAW
     disabled
     seclabel u:r:recovery:s0
 

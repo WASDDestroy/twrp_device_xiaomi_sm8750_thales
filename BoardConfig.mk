@@ -134,6 +134,7 @@ TW_INCLUDE_FASTBOOTD := true
 
 # Wi-Fi
 TW_INCLUDE_WIFI := true
+TARGET_RECOVERY_DEVICE_MODULES += wpa_supplicant_recovery wpa_cli_recovery
 
 # Other TWRP Configurations
 TW_THEME := portrait_hdpi
